@@ -32,7 +32,7 @@ export function ShoppingCart({ isOpen }: ShoppingCartProps) {
   const storeItemsArray = Object.values(storeItems as unknown as Record<string, StoreItem>)
   
   return (
-    <Offcanvas show={isOpen} onHide={closeCart} placement="end">
+    <Offcanvas show={isOpen} onHide={closeCart} placement="end" className="cart-panel">
       <Offcanvas.Header closeButton>
         <Offcanvas.Title>Carrinho</Offcanvas.Title>
       </Offcanvas.Header>

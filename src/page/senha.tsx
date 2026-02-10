@@ -23,9 +23,10 @@ export function Senha() {
   }
 
   return (
-    <div className="d-flex justify-content-center align-items-center" style={{ minHeight: "100vh" }}>
-      <div className="card shadow-lg" style={{ width: "100%", maxWidth: "400px" }}>
+    <div className="auth-shell">
+      <div className="card auth-card">
         <div className="card-body">
+          <p className="auth-kicker">Sem problema</p>
           <h3 className="card-title text-center mb-4">Recuperar sua conta</h3>
 
           <form onSubmit={handleSubmit}>

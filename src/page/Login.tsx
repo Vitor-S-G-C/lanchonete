@@ -25,15 +25,10 @@ export function Login() {
   };
 
   return (
-    <div
-      className="d-flex justify-content-center align-items-center"
-      style={{ minHeight: "100vh" }}
-    >
-      <div
-        className="card shadow-lg"
-        style={{ width: "100%", maxWidth: "400px" }}
-      >
+    <div className="auth-shell">
+      <div className="card auth-card">
         <div className="card-body">
+          <p className="auth-kicker">Bem-vindo de volta</p>
           <h3 className="card-title text-center mb-4">Entre com sua conta</h3>
 
           <form onSubmit={handleSubmit}>

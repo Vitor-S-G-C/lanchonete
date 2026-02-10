@@ -5,19 +5,26 @@ import { useShoppingCart } from "../context/ShoppingCartContext";
 export function Navbar() {
   const { openCart, cartQuantity } = useShoppingCart();
   return (
-    <NavbarBs sticky="top" className="bg-white shadow-sm mb-3">
+    <NavbarBs sticky="top" className="nav-main" expand="lg">
       <Container>
-        <Nav className="me-auto">
-          <Nav.Link to="/Lanches" as={NavLink}>
-          Lanches
-          </Nav.Link>
-          <Nav.Link to="/bebidas" as={NavLink}>
-          bebidas
-          </Nav.Link>
-          <Nav.Link to="/Login" as={NavLink}>
-            Entre
-          </Nav.Link>
-        </Nav>
+        <NavbarBs.Brand to="/" as={NavLink} className="nav-brand">
+          Brasa & Batata
+          <span className="nav-brand__tag">restaurante artesanal</span>
+        </NavbarBs.Brand>
+        <NavbarBs.Toggle aria-controls="main-nav" />
+        <NavbarBs.Collapse id="main-nav" className="justify-content-end">
+          <Nav className="nav-links">
+            <Nav.Link to="/" as={NavLink}>
+              Cardapio
+            </Nav.Link>
+            <Nav.Link to="/bebidas" as={NavLink}>
+              Bebidas
+            </Nav.Link>
+            <Nav.Link to="/Login" as={NavLink}>
+              Entrar
+            </Nav.Link>
+          </Nav>
+        </NavbarBs.Collapse>
         {cartQuantity > 0 && (
           <Button
             onClick={openCart}
@@ -27,8 +34,8 @@ export function Navbar() {
               position: "relative",
               borderRadius: "50%",
             }}
-            variant="outline-primary"
-            className="d-flex justify-content-center align-items-center"
+            variant="outline-dark"
+            className="d-flex justify-content-center align-items-center cart-button"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

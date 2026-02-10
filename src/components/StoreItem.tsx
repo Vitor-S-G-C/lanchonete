@@ -24,26 +24,27 @@ export function StoreItem({ id, name, price, imgUrl }: StoreItemProps) {
     }).format(value);
   }
   return (
-    <Card className="h-100">
+    <Card className="h-100 menu-card">
       <Card.Img
         variant="top"
         src={imgUrl}
         height="200px"
         style={{ objectFit: "cover" }}
+        className="menu-card__image"
       />
-      <Card.Body className="d-flex flex-column">
+      <Card.Body className="d-flex flex-column menu-card__body">
         <Card.Title className="d-flex justify-content-between align-items-baseline mb-4">
-          <span className="fs-2">{name}</span>
-          <span className="ms-2 text-muted">{formatCurrency(price)}</span>
+          <span className="menu-card__title">{name}</span>
+          <span className="price-pill">{formatCurrency(price)}</span>
         </Card.Title>
         <div className="mt-auto">
           {quantity === 0 ? (
-            <Button className="w-100" onClick={() => increaseCartQuantity(id)}>
-               Adicionar
+            <Button className="w-100 menu-cta" onClick={() => increaseCartQuantity(id)}>
+               Adicionar ao carrinho
             </Button>
           ) : (
             <div
-              className="d-flex align-items-center flex-column"
+              className="d-flex align-items-center flex-column quantity-controls"
               style={{ gap: ".5rem" }}
             >
               <div
@@ -60,6 +61,7 @@ export function StoreItem({ id, name, price, imgUrl }: StoreItemProps) {
                 onClick={() => removeFromCart(id)}
                 variant="danger"
                 size="sm"
+                className="menu-remove"
               >
                 Remover
               </Button>

@@ -34,11 +34,12 @@ export function CartItem({ id, quantity }: CartItemProps) {
   if (item == null) return null
 
   return (
-    <Stack direction="horizontal" gap={2} className="d-flex align-items-center">
+    <Stack direction="horizontal" gap={2} className="d-flex align-items-center cart-item">
       <img
         src={item.imgUrl}
         alt={item.name}
         style={{ width: "125px", height: "75px", objectFit: "cover" }}
+        className="cart-item__image"
       /> 
       <div className="me-auto">
         <div>
